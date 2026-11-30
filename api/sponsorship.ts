@@ -36,8 +36,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function getString(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() : undefined;
+function getString(value: unknown, maxLength = Infinity): string | undefined {
+  return typeof value === 'string' && value.length <= maxLength ? value.trim() : undefined;
 }
 
 function hasControlCharacters(value: string, allowMessageLineBreaks = false): boolean {
@@ -58,12 +58,11 @@ function validatePhone(value: unknown): string | undefined {
   const phone = value.trim();
   if (!phone) return '';
 
-  const digitCount = phone.replace(/[^0-9]/g, '').length;
-  if (digitCount < 7 || digitCount > 15) return undefined;
+  const match = /^(?:\(([2-9][0-9]{2})\)|([2-9][0-9]{2}))[ .-]?([2-9][0-9]{2})[ .-]?([0-9]{4})$/.exec(phone);
+  if (!match) return undefined;
 
-  return /^\+?(?:[0-9]|\([0-9]+\))(?:[ .-]?(?:[0-9]|\([0-9]+\)))*$/.test(phone)
-    ? phone
-    : undefined;
+  const [, parenthesizedAreaCode, areaCode, exchange, subscriber] = match;
+  return `(${parenthesizedAreaCode ?? areaCode}) ${exchange}-${subscriber}`;
 }
 
 function validateInquiry(body: unknown, phone: string): SponsorshipInquiry | undefined {
@@ -71,11 +70,11 @@ function validateInquiry(body: unknown, phone: string): SponsorshipInquiry | und
   const allowedFields = new Set(['name', 'organization', 'email', 'phone', 'interest', 'message', 'website']);
   if (Object.keys(body).some((key) => !allowedFields.has(key))) return undefined;
 
-  const name = getString(body.name);
+  const name = getString(body.name, 85);
   const organization = getString(body.organization ?? '');
   const email = getString(body.email);
   const interest = getString(body.interest);
-  const message = getString(body.message);
+  const message = getString(body.message, 1000);
   const website = getString(body.website ?? '');
 
   if (
@@ -86,12 +85,13 @@ function validateInquiry(body: unknown, phone: string): SponsorshipInquiry | und
     !message ||
     website === undefined ||
     !name ||
-    name.length > 120 ||
+    typeof body.name !== 'string' ||
+    hasControlCharacters(body.name) ||
+    !/^\p{L}[\p{L}\p{M} ]*$/u.test(name) ||
     organization.length > 160 ||
     email.length > 254 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    !isAllowedInterest(interest) ||
-    message.length > 4000
+    !isAllowedInterest(interest)
   ) {
     return undefined;
   }
@@ -201,7 +201,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
 
   const phone = validatePhone(isRecord(request.body) ? request.body.phone ?? '' : '');
   if (phone === undefined) {
-    return respondError(response, 422, 'Enter a phone number with 7 to 15 digits, such as (608) 555-0123, or leave Phone blank.');
+    return respondError(response, 422, 'Enter a valid 10-digit phone number with area code, such as (608) 555-0123, or leave Phone blank.');
   }
 
   const inquiry = validateInquiry(request.body, phone);

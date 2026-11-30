@@ -17,9 +17,9 @@ const partnerLogos = [
 ];
 
 const submissionErrors: Partial<Record<number, string>> = {
-  400: 'Some details need checking. Enter your name, a valid email address, how you’d like to help, and a message.',
+  400: 'Check that your name uses only letters and spaces (up to 85 characters), your email is valid, you’ve selected an interest, and your message is 1,000 characters or fewer.',
   413: 'Your inquiry is too long. Shorten your message and try again.',
-  422: 'Enter a phone number with 7 to 15 digits, such as (608) 555-0123, or leave Phone blank.',
+  422: 'Enter a valid 10-digit phone number with area code, such as (608) 555-0123, or leave Phone blank.',
   429: 'Too many inquiries were sent in a short time. Please wait and try again later.',
 };
 const unavailableMessage = 'The sponsorship form is temporarily unavailable. Please try again later.';
@@ -107,7 +107,7 @@ export default function Sponsors() {
                 <Row className="g-3">
                   <Col md={6}>
                     <label className="form-label-dark" htmlFor="sponsor-name">Full Name</label>
-                    <input id="sponsor-name" name="name" className="form-control form-control-dark" autoComplete="name" maxLength={120} required />
+                    <input id="sponsor-name" name="name" className="form-control form-control-dark" autoComplete="name" maxLength={85} pattern={String.raw` *\p{L}[\p{L}\p{M} ]*`} title="Use letters and spaces only, up to 85 characters." required />
                   </Col>
                   <Col md={6}>
                     <label className="form-label-dark" htmlFor="sponsor-organization">Company or Organization <span className="sponsor-optional">(optional)</span></label>
@@ -133,7 +133,7 @@ export default function Sponsors() {
                   </Col>
                   <Col xs={12}>
                     <label className="form-label-dark" htmlFor="sponsor-message">Message</label>
-                    <textarea id="sponsor-message" name="message" className="form-control form-control-dark" rows={4} maxLength={4000} placeholder="Share any questions or details about your sponsorship idea." required />
+                    <textarea id="sponsor-message" name="message" className="form-control form-control-dark" rows={4} maxLength={1000} placeholder="Share any questions or details about your sponsorship idea." required />
                   </Col>
                   <Col xs={12}>
 
