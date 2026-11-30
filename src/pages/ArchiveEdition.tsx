@@ -89,7 +89,7 @@ export default function ArchiveEdition() {
         </div>
 
         <section className="mt-5" aria-labelledby="edition-gallery">
-          <h2 id="edition-gallery" className="section-title text-center mb-4">Photo Gallery</h2>
+          <h2 id="edition-gallery" className="section-title text-center mb-4">Swipe Through the Photo Gallery!</h2>
           <div className="archive-gallery">
             <button type="button" className="archive-gallery-arrow" aria-label="Previous gallery photo" aria-controls="edition-gallery-track" onClick={() => scrollGallery(-1)}>‹</button>
             <ul ref={galleryTrack} id="edition-gallery-track" className="archive-gallery-track list-unstyled mb-0" role="list">

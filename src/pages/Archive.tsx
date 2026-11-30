@@ -14,7 +14,7 @@ export default function Archive() {
           {Object.entries(archiveEditions).map(([year, { name, image }]) => (
             <Link key={year} to={`/archive/${year}`} className="archive-tile">
               <img className="archive-tile-image" src={image} alt="" />
-              <h2 className="archive-tile-label">{name} <small>{year}</small></h2>
+              <h2 className="archive-tile-label">{name}</h2>
             </Link>
           ))}
         </div>
