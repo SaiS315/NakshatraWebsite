@@ -2,11 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/:section(competition|teams|sponsors|apply|about)",
+      "source": "/archive/:year(2025|2026)",
+      "destination": "/archive/:year.html"
+    },
+    {
+      "source": "/:section(competition|teams|archive|sponsors|apply|about)",
       "destination": "/:section.html"
     },
     {
-      "source": "/(home|events)",
+      "source": "/(home|events|history)",
       "destination": "/index.html"
     }
   ]

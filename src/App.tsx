@@ -8,6 +8,8 @@ import { pageDescriptions } from './pageDescriptions';
 import './App.css';
 
 const Competition = lazy(() => import('./pages/Competition'));
+const Archive = lazy(() => import('./pages/Archive'));
+const ArchiveEdition = lazy(() => import('./pages/ArchiveEdition'));
 const About = lazy(() => import('./pages/About'));
 const Teams = lazy(() => import('./pages/Teams'));
 const Apply = lazy(() => import('./pages/Apply'));
@@ -16,6 +18,9 @@ const Sponsors = lazy(() => import('./pages/Sponsors'));
 const sections = [
   { path: '/competition', title: 'Competition', Page: Competition },
   { path: '/teams', title: 'Teams', Page: Teams },
+  { path: '/archive', title: 'Archive', Page: Archive },
+  { path: '/archive/2025', title: 'Nakshatra 1.0', Page: ArchiveEdition },
+  { path: '/archive/2026', title: 'Nakshatra 2.0', Page: ArchiveEdition },
   { path: '/sponsors', title: 'Sponsors', Page: Sponsors },
   { path: '/apply', title: 'Apply', Page: Apply },
   { path: '/about', title: 'About', Page: About },
@@ -35,7 +40,8 @@ function HomeEntry() {
   const legacy = parsePath(hash.slice(1));
   const legacyPath = legacy.pathname ?? '';
   const section = sections.find(({ path }) => matchPath(path, legacyPath));
-  const destination = section?.path ?? (matchPath('/events', legacyPath) ? '/teams' : '/');
+  const destination = section?.path
+    ?? (matchPath('/history', legacyPath) ? '/archive' : matchPath('/events', legacyPath) ? '/teams' : '/');
 
   return <Navigate to={{ pathname: destination, search: legacy.search ?? search, hash: legacy.hash }} replace />;
 }
@@ -67,6 +73,7 @@ export default function App() {
               <Route key={path} path={path} element={<Page />} />
             ))}
             <Route path="/events" element={<Navigate to="/teams" replace />} />
+            <Route path="/history" element={<Navigate to="/archive" replace />} />
           </Routes>
         </Suspense>
       </main>

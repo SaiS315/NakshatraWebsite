@@ -48,7 +48,7 @@ export default function CountdownTimer() {
       </div>
 
       <p className="countdown-date">
-        February 27, 2027
+        February 27
       </p>
     </div>
   );

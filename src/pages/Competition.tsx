@@ -1,59 +1,6 @@
 import Container from 'react-bootstrap/Container';
 import originsLogo from '../assets/Origins_Logo.webp';
-import aharyaLogo from '../assets/PreviousTeams/aharya.webp';
-import avahitaLogo from '../assets/PreviousTeams/avahita.webp';
-import mokshaLogo from '../assets/PreviousTeams/optimized/moksha.webp';
-import natyaBerkLogo from '../assets/PreviousTeams/optimized/natya_berk.webp';
-import nrityamalaLogo from '../assets/PreviousTeams/nrityamala.webp';
-import omkaraLogo from '../assets/PreviousTeams/omkara.webp';
-import pushpanjaliLogo from '../assets/PreviousTeams/pushpanjali.webp';
-import rangamLogo from '../assets/PreviousTeams/optimized/rangam.webp';
-import rasikasLogo from '../assets/PreviousTeams/optimized/rasikas.webp';
-import shaktiLogo from '../assets/PreviousTeams/shakti.webp';
-import taaraLogo from '../assets/PreviousTeams/taara.webp';
-import tuftsPulseLogo from '../assets/PreviousTeams/tufts_pulse.webp';
-import ucSdPushpanjaliPhoto from '../assets/TeamPhotos/team-06960.webp';
-import uciAvahitaPhoto from '../assets/TeamPhotos/team-06841.webp';
-import jhuShaktiPhoto from '../assets/TeamPhotos/team-06885.webp';
-
-const previousTeams = [
-  { name: 'Aharya', image: aharyaLogo },
-  { name: 'Avahita', image: avahitaLogo },
-  { name: 'Moksha', image: mokshaLogo },
-  { name: 'Natya Berk', image: natyaBerkLogo },
-  { name: 'Nrityamala', image: nrityamalaLogo },
-  { name: 'Omkara', image: omkaraLogo },
-  { name: 'Pushpanjali', image: pushpanjaliLogo },
-  { name: 'Rangam', image: rangamLogo },
-  { name: 'Rasikas', image: rasikasLogo },
-  { name: 'Shakti', image: shaktiLogo },
-  { name: 'Taara UCLA', image: taaraLogo },
-  { name: 'Tufts Pulse', image: tuftsPulseLogo },
-];
-
-const lastYearWinners = [
-  {
-    place: '1st',
-    team: 'UCSD Pushpanjali',
-    originsNote: '5th at Origins 2026',
-    image: ucSdPushpanjaliPhoto,
-    performanceUrl: 'https://www.youtube.com/watch?v=p_c20G5tnSs',
-  },
-  {
-    place: '2nd',
-    team: 'JHU Shakti',
-    originsNote: 'Origins 2026 Winners',
-    image: uciAvahitaPhoto,
-    performanceUrl: 'https://www.youtube.com/watch?v=JspuJ_tg09g',
-  },
-  {
-    place: '3rd',
-    team: 'UCI Avahita',
-    originsNote: null,
-    image: jhuShaktiPhoto,
-    performanceUrl: 'https://www.youtube.com/watch?v=fKMhzsT-66I&t=211s',
-  },
-];
+import { previousTeams, nakshatra2026Winners } from '../competitionHistory';
 
 export default function Competition() {
   return (
@@ -100,9 +47,8 @@ export default function Competition() {
           </h2>
           <p>
             As an official bid competition for the Origins Dance Championship,
-            Nakshatra awards points that count toward teams&apos; placement in the
-            National Championship. Points earned here help teams reach the top
-            nine and qualify for Origins. Teams are scored using an ELO system.
+            Nakshatra awards points that count toward teams&apos; placement in the Origins
+            National Championship. Points earned here help teams qualify for Origins. Teams are scored using an ELO system.
             {' '}To learn more about Origins, click on their logo below.
           </p>
           <div className="d-flex justify-content-center mt-4">
@@ -120,7 +66,7 @@ export default function Competition() {
             Click on their photo to watch their performance on YouTube!
           </p>
           <div className="competition-winners">
-            {lastYearWinners.map(({ place, team, originsNote, image, performanceUrl }) => (
+            {nakshatra2026Winners.map(({ place, team, originsNote, image, performanceUrl }) => (
               <article className="competition-winner-card" key={team}>
                 <a
                   className="competition-winner-video-link"

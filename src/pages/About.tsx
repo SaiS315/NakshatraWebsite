@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Container from 'react-bootstrap/Container';
+import { Link } from 'react-router-dom';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import adithyaPhoto from '../assets/ExecBoardPhotos/Adithya.webp';
@@ -86,7 +87,7 @@ function getInitials(name: string): string {
 const departments: {
   dept: string;
   email: string;
-  members: { name: string; photo?: string }[];
+  members: { name: string; photo?: string; portraitClass?: string }[];
 }[] = [
   {
     dept: 'Directors',
@@ -94,7 +95,7 @@ const departments: {
     members: [
       { name: 'Krishna Maganti', photo: krishnaPhoto },
       { name: 'Riya Mathews', photo: riyaPhoto },
-      { name: 'Srikar Kalapala', photo: srikarPhoto },
+      { name: 'Srikar Kalapala', photo: srikarPhoto, portraitClass: 'about-member-card--srikar' },
     ],
   },
   {
@@ -190,7 +191,7 @@ const departments: {
     email: 'nakshatrauw.relations@gmail.com',
     members: [
       { name: 'Sanjay Murali', photo: sanjayPhoto },
-      { name: 'Saikrishna Sunkara', photo: saiPhoto },
+      { name: 'Saikrishna Sunkara', photo: saiPhoto, portraitClass: 'about-member-card--saikrishna' },
     ],
   },
 ];
@@ -215,29 +216,19 @@ export default function About() {
         <Row className="text-center mb-2">
           <Col>
             <h1 style={{ fontFamily: 'var(--font-heading)', color: '#fff', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', fontWeight: 700, letterSpacing: '0.08em', marginBottom: '1.5rem' }}>
-              What is Nakshatra?
+              About Nakshatra
             </h1>
           </Col>
         </Row>
 
         {/* Narrative */}
-        <Row className="align-items-center mb-4">
-          <Col lg={7}>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.9, marginBottom: '1.25rem' }}>
-              Nakshatra is the premier Indian classical dance competition at the University of
-              Wisconsin-Madison, showcasing the rich traditions of Indian dance. This annual event
-              invites eight highly skilled Indian classical dance teams from across the nation.
+        <Row className="mb-4">
+          <Col lg={7} className="about-intro d-flex flex-column justify-content-lg-evenly gap-3">
+            <p className="mb-0">
+              Nakshatra is the premier Indian classical dance competition at the University of Wisconsin-Madison, celebrating the rich traditions and artistry of Indian classical dance. Each year, we bring eight top collegiate teams from across the nation to Madison to showcase styles including Bharatanatyam, Kathak, Kuchipudi, Mohiniyattam, and Odissi.
             </p>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.9, marginBottom: '1.25rem' }}>
-              The competition is organized by a dedicated executive board, supported by liaisons
-              and event managers, who work tirelessly to deliver a spectacular cultural showcase.
-              Nakshatra not only celebrates the art of Indian classical dance but also enriches the
-              Madison community by offering a glimpse into various classical Indian dance forms.
-            </p>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.9, margin: 0 }}>
-              Affiliated with the Multicultural Student Center at the University of Wisconsin–Madison,
-              Nakshatra is open to all students and welcomes anyone passionate about Indian culture,
-              the performing arts, and community-building.
+            <p className="mb-0">
+              Since the 2024-2025 season, we have been a partner competition with Origins Dance Championship, achieving bid status each time. As a bid competition, every team’s performance counts towards ELO points that can earn them a spot at the Origins Championship. 
             </p>
           </Col>
           <Col lg={5} className="text-center mt-4 mt-lg-0">
@@ -266,10 +257,33 @@ export default function About() {
               fontSize: 'clamp(0.9rem, 1.6vw, 1.2rem)',
               fontWeight: 700,
               letterSpacing: '0.06em',
-              whiteSpace: 'nowrap',
             }}>
               Nakshatra 3.0 Executive Board
             </p>
+          </Col>
+        </Row>
+
+        <Row className="g-4 mt-1 text-center">
+          <Col xs={12} lg={8} className="mx-auto">
+            <section aria-labelledby="open-to-all-heading">
+              <h2 id="open-to-all-heading" className="section-title">Open to All</h2>
+              <p>Nakshatra is open to all UW-Madison students and faculty, while also being open to any community member that would like to join us. Every member of the community, irrespective of their age, gender, or cultural identity, is encouraged to join in this festive occasion of hard work and cultural heritage. Please join us on February 27th, 2027 for Nakshatra 3.0!</p>
+              <p className="mb-0"><strong><em>Cost of Admission: Free</em></strong></p>
+            </section>
+          </Col>
+          <Col lg={6}>
+            <section className="d-flex h-100 flex-column align-items-center" aria-labelledby="get-involved-heading">
+              <h2 id="get-involved-heading" className="section-title">Get Involved</h2>
+              <p><strong>UW–Madison Students:</strong> Want to help bring Nakshatra to life? Students of all years and cultural backgrounds are encouraged to apply.</p>
+              <Link to="/apply" className="btn-ghost mt-auto text-decoration-none" target="_blank" rel="noopener noreferrer">Fill Out the Interest Form</Link>
+            </section>
+          </Col>
+          <Col lg={6}>
+            <section className="d-flex h-100 flex-column align-items-center" aria-labelledby="about-sponsors-heading">
+              <h2 id="about-sponsors-heading" className="section-title">Sponsors</h2>
+              <p>Interested in supporting our dancers and showcasing your brand during competition weekend? Reach out and a member of our executive board will connect with you promptly. Thank you for helping make Nakshatra possible.</p>
+              <Link to="/sponsors" className="btn-ghost mt-auto text-decoration-none" target="_blank" rel="noopener noreferrer">Contact Us</Link>
+            </section>
           </Col>
         </Row>
 
@@ -296,12 +310,12 @@ export default function About() {
 
             {/* Department title slides up first */}
             <Reveal delay={0}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="about-department-heading">
                 <h2 style={{ fontFamily: 'var(--font-heading)', color: '#fff', fontSize: '1.5rem', fontWeight: 600, letterSpacing: '0.06em', margin: 0 }}>
                   {dept.dept}
                 </h2>
-                <div style={{ flex: 1, height: '1px', background: 'var(--border-gold)' }} />
-                <a href={`mailto:${dept.email}`} style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', color: 'var(--text-secondary)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                <div className="about-department-rule" style={{ flex: 1, height: '1px', background: 'var(--border-gold)' }} />
+                <a href={`mailto:${dept.email}`} style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', color: 'var(--text-secondary)', textDecoration: 'none', overflowWrap: 'anywhere' }}>
                   {dept.email}
                 </a>
               </div>
@@ -312,39 +326,41 @@ export default function About() {
               {dept.members.map((m, mi) => (
                 <Col key={mi} xs={12} sm={6} md={4} lg={3}>
                   <Reveal delay={0.1 + mi * 0.08}>
-                    <div className="about-member-card">
-                      {m.photo && (
-                        <img
+                    <div className={`about-member-card ${m.portraitClass ?? ''}`}>
+                      <div className="about-member-portrait-frame">
+                        {m.photo && (
+                          <img
+                            className="about-member-portrait"
+                            src={m.photo}
+                            alt={m.name}
+                            loading="lazy"
+                            style={{
+                              display: 'block',
+                            }}
+                            onError={(e) => {
+                              const target = e.target as HTMLImageElement;
+                              target.style.display = 'none';
+                              const fallback = target.nextElementSibling as HTMLDivElement;
+                              if (fallback) fallback.style.display = 'flex';
+                            }}
+                          />
+                        )}
+                        <div
                           className="about-member-portrait"
-                          src={m.photo}
-                          alt={m.name}
-                          loading="lazy"
+                          role="img"
+                          aria-label={m.name}
                           style={{
-                            display: 'block',
+                            background: 'rgba(107, 33, 168, 0.2)',
+                            color: '#fff',
+                            display: m.photo ? 'none' : 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '1.5rem',
+                            fontFamily: 'var(--font-heading)'
                           }}
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.style.display = 'none';
-                            const fallback = target.nextElementSibling as HTMLDivElement;
-                            if (fallback) fallback.style.display = 'flex';
-                          }}
-                        />
-                      )}
-                      <div
-                        className="about-member-portrait"
-                        role="img"
-                        aria-label={m.name}
-                        style={{
-                          background: 'rgba(107, 33, 168, 0.2)',
-                          color: '#fff',
-                          display: m.photo ? 'none' : 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontSize: '1.5rem',
-                          fontFamily: 'var(--font-heading)'
-                        }}
-                      >
-                        {getInitials(m.name)}
+                        >
+                          {getInitials(m.name)}
+                        </div>
                       </div>
                       <div style={{ padding: '0.75rem', textAlign: 'center', color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.88rem' }}>
                         {m.name}

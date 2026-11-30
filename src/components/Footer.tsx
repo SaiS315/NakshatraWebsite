@@ -29,6 +29,11 @@ const socialLinks = [
     url: 'https://www.linkedin.com/company/nakshatra-uw/home/',
     icon: <path fillRule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2.5 7.5h2.7v8H6.5zm1.35-4a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7zM11 9.5h2.6v1.1a2.9 2.9 0 0 1 5.2 1.9v5h-2.7v-4.3c0-1-.4-1.6-1.2-1.6-.9 0-1.3.6-1.3 1.6v4.3H11z" />,
   },
+  {
+    name: 'YouTube',
+    url: 'https://www.youtube.com/@NakshatraWisconsin',
+    icon: <path fillRule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z" />,
+  },
 ];
 
 export default function Footer() {

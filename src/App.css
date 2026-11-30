@@ -96,10 +96,20 @@
     height: 2.5rem;
   }
 
+  .navbar-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    text-align: center;
+  }
+
   .nav-link-custom {
+    display: grid;
+    min-height: 2.15rem;
+    place-items: center;
     font-size: 0.65rem;
     letter-spacing: 0.06em;
-    padding: 0.4rem 0.45rem !important;
+    padding: 0.25rem 0.15rem !important;
   }
 }
 
@@ -305,6 +315,24 @@
   font-size: 0.85rem;
 }
 
+.about-intro {
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.about-department-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 992px) {
+  .about-intro {
+    font-size: clamp(1.2rem, 1.7vw, 1.65rem);
+  }
+}
+
 .about-member-portrait {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -312,7 +340,46 @@
   object-position: center top;
 }
 
+.about-member-portrait-frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.about-member-card--srikar {
+  --portrait-background: url('./assets/ExecBoardPhotos/Srikar.webp');
+}
+
+.about-member-card--saikrishna {
+  --portrait-background: url('./assets/ExecBoardPhotos/Sai.webp');
+}
+
+:is(.about-member-card--srikar, .about-member-card--saikrishna) .about-member-portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 13%;
+  /* Reflect only the top strip above the subject to extend the background. */
+  background: var(--portrait-background) center top / 100% 1385% no-repeat;
+  transform: scaleY(-1);
+}
+
+:is(.about-member-card--srikar, .about-member-card--saikrishna) img {
+  position: relative;
+  top: 13%;
+}
+
 @media (max-width: 575.98px) {
+  .about-department-heading {
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: center;
+  }
+
+  .about-department-heading > .about-department-rule {
+    display: none;
+  }
+
   .about-member-card {
     max-width: 18rem;
     margin-inline: auto;
@@ -736,6 +803,187 @@
 
 .competition-details .competition-section-title {
   margin-bottom: 1.25rem;
+}
+
+.archive-editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.archive-tile {
+  position: relative;
+  display: grid;
+  align-items: end;
+  text-decoration: none;
+}
+
+.archive-tile-image {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 0.35s ease;
+}
+
+.archive-tile:hover .archive-tile-image,
+.archive-tile:focus-visible .archive-tile-image {
+  filter: grayscale(0);
+}
+
+@media (hover: none) {
+  .archive-tile-image {
+    filter: none;
+  }
+}
+
+.archive-tile:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.archive-tile-label {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1.25rem;
+  background: linear-gradient(transparent, rgb(8 8 24 / 85%));
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  --preview-text-color: #e8ddf5;
+}
+
+@media (max-width: 575.98px) {
+  .archive-editions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.archive-edition-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.archive-edition-photo {
+  width: 100%;
+  height: auto;
+}
+
+.archive-gallery {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.archive-gallery-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2rem) / 3);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.archive-gallery-track > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.archive-gallery-track > li:last-child {
+  scroll-snap-align: end;
+}
+
+.archive-gallery-track a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.archive-gallery-arrow {
+  width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.archive-gallery-arrow:hover {
+  --preview-text-color: #e8ddf5;
+}
+
+@media (max-width: 767.98px), (hover: none) {
+  .archive-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-gallery-track {
+    grid-auto-columns: 85%;
+  }
+
+  .archive-gallery-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-gallery-track {
+    scroll-behavior: auto;
+  }
+}
+
+.archive-gallery-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.archive-edition-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.archive-placings li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.archive-placing-team {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.archive-placing-team img {
+  flex: none;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .archive-edition-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-tile-image {
+    transition: none;
+  }
 }
 
 @keyframes competition-logo-loop {
