@@ -69,7 +69,7 @@ export default function Apply() {
         <Row className="justify-content-center">
           <Col>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.7, textAlign: 'center', marginBottom: '2rem' }}>
-              Interested in being a part of Nakshatra? Explore the roles and expectations below, then select a tile to open its interest form.
+              Interested in being a part of Nakshatra? Explore the roles and expectations below, then click on a tile to open its interest form.
             </p>
             <section aria-labelledby="open-roles-title">
               <h2 id="open-roles-title" className="section-title mb-4">
