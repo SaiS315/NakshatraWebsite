@@ -1,9 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/archive/2025", "destination": "/archive/1.0", "permanent": true },
+    { "source": "/archive/2026", "destination": "/archive/2.0", "permanent": true }
+  ],
   "rewrites": [
     {
-      "source": "/archive/:year(2025|2026)",
-      "destination": "/archive/:year.html"
+      "source": "/archive/1.0",
+      "destination": "/archive/1.0.html"
+    },
+    {
+      "source": "/archive/2.0",
+      "destination": "/archive/2.0.html"
     },
     {
       "source": "/:section(competition|teams|archive|sponsors|apply|about)",

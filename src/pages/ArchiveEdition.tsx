@@ -22,7 +22,7 @@ type EditionDetails = {
 };
 
 const editionDetails: Record<keyof typeof archiveEditions, EditionDetails> = {
-  '2025': {
+  '1.0': {
     date: { iso: '2025-03-01', label: 'March 1st, 2025' },
     placings: [
       { place: '1st', team: 'Natya at Berkeley', logo: natyaBerkLogo },
@@ -31,7 +31,7 @@ const editionDetails: Record<keyof typeof archiveEditions, EditionDetails> = {
     ],
     livestream: 'https://www.youtube.com/watch?v=lu0coonRpRg',
   },
-  '2026': {
+  '2.0': {
     date: { iso: '2026-03-07', label: 'March 7th, 2026' },
     placings: nakshatra2026Winners,
     livestream: 'https://youtube.com/live/NSH_6dJcnCY?feature=share',
@@ -40,12 +40,12 @@ const editionDetails: Record<keyof typeof archiveEditions, EditionDetails> = {
 
 export default function ArchiveEdition() {
   const galleryTrack = useRef<HTMLUListElement>(null);
-  const year = useMatch('/archive/:year')?.params.year;
-  if (year !== '2025' && year !== '2026') return null;
+  const edition = useMatch('/archive/:edition')?.params.edition;
+  if (edition !== '1.0' && edition !== '2.0') return null;
 
-  const { name, image } = archiveEditions[year];
-  const { date, placings, livestream } = editionDetails[year];
-  const gallery = year === '2025' ? gallery2025 : gallery2026;
+  const { name, image } = archiveEditions[edition];
+  const { date, placings, livestream } = editionDetails[edition];
+  const gallery = edition === '1.0' ? gallery2025 : gallery2026;
 
   function scrollGallery(direction: -1 | 1) {
     const track = galleryTrack.current;

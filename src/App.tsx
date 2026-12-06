@@ -19,8 +19,8 @@ const sections = [
   { path: '/competition', title: 'Competition', Page: Competition },
   { path: '/teams', title: 'Teams', Page: Teams },
   { path: '/archive', title: 'Archive', Page: Archive },
-  { path: '/archive/2025', title: 'Nakshatra 1.0', Page: ArchiveEdition },
-  { path: '/archive/2026', title: 'Nakshatra 2.0', Page: ArchiveEdition },
+  { path: '/archive/1.0', title: 'Nakshatra 1.0', Page: ArchiveEdition },
+  { path: '/archive/2.0', title: 'Nakshatra 2.0', Page: ArchiveEdition },
   { path: '/sponsors', title: 'Sponsors', Page: Sponsors },
   { path: '/apply', title: 'Apply', Page: Apply },
   { path: '/about', title: 'About', Page: About },
@@ -28,6 +28,11 @@ const sections = [
 
 // Vercel serves from the domain root. GitHub Pages uses the repository base path.
 const Router = import.meta.env.BASE_URL === '/' ? BrowserRouter : HashRouter;
+
+const archiveRedirects = [
+  { from: '/archive/2025', to: '/archive/1.0' },
+  { from: '/archive/2026', to: '/archive/2.0' },
+];
 
 function HomeEntry() {
   const { pathname, hash, search } = useLocation();
@@ -39,8 +44,9 @@ function HomeEntry() {
 
   const legacy = parsePath(hash.slice(1));
   const legacyPath = legacy.pathname ?? '';
+  const archiveRedirect = archiveRedirects.find(({ from }) => matchPath(from, legacyPath));
   const section = sections.find(({ path }) => matchPath(path, legacyPath));
-  const destination = section?.path
+  const destination = archiveRedirect?.to ?? section?.path
     ?? (matchPath('/history', legacyPath) ? '/archive' : matchPath('/events', legacyPath) ? '/teams' : '/');
 
   return <Navigate to={{ pathname: destination, search: legacy.search ?? search, hash: legacy.hash }} replace />;
@@ -71,6 +77,9 @@ export default function App() {
             <Route path="/home" element={<HomeEntry />} />
             {sections.map(({ path, Page }) => (
               <Route key={path} path={path} element={<Page />} />
+            ))}
+            {archiveRedirects.map(({ from, to }) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
             ))}
             <Route path="/events" element={<Navigate to="/teams" replace />} />
             <Route path="/history" element={<Navigate to="/archive" replace />} />
