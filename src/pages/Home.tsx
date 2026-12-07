@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { competitionTitle } from '../competitionDetails';
 import Container from 'react-bootstrap/Container';
 import heroFallback from '../assets/hero-fallback.jpg';
 import heroVideo from '../assets/home-background.mp4';
@@ -25,7 +26,7 @@ export default function Home() {
           aria-hidden="true"
         />
         <div className="hero-content">
-          <h1 className="hero-title">Nakshatra</h1>
+          <h1 className="hero-title" aria-label={competitionTitle}>Nakshatra</h1>
           <p className="hero-subtitle">
             UW–Madison&apos;s Premier Indian Classical Dance Competition
           </p>

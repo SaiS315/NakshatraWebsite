@@ -58,7 +58,10 @@ function SectionMetadata() {
   const section = sections.find(({ path }) => matchPath(path, pathname));
 
   useEffect(() => {
-    document.title = pageTitles[section?.path ?? '/'];
+    const path = section?.path ?? '/';
+    document.title = pageTitles[path];
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(path, canonical.href).href;
     document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescriptions[section?.path ?? '/']);
   }, [section]);
 
