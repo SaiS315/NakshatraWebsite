@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import StarBackground from './components/StarBackground';
 import Home from './pages/Home';
 import { pageDescriptions } from './pageDescriptions';
+import { pageTitles } from './pageTitles';
 import './App.css';
 
 const Competition = lazy(() => import('./pages/Competition'));
@@ -16,14 +17,14 @@ const Apply = lazy(() => import('./pages/Apply'));
 const Sponsors = lazy(() => import('./pages/Sponsors'));
 
 const sections = [
-  { path: '/competition', title: 'Competition', Page: Competition },
-  { path: '/teams', title: 'Teams', Page: Teams },
-  { path: '/archive', title: 'Archive', Page: Archive },
-  { path: '/archive/1.0', title: 'Nakshatra 1.0', Page: ArchiveEdition },
-  { path: '/archive/2.0', title: 'Nakshatra 2.0', Page: ArchiveEdition },
-  { path: '/sponsors', title: 'Sponsors', Page: Sponsors },
-  { path: '/apply', title: 'Apply', Page: Apply },
-  { path: '/about', title: 'About', Page: About },
+  { path: '/competition', Page: Competition },
+  { path: '/teams', Page: Teams },
+  { path: '/archive', Page: Archive },
+  { path: '/archive/1.0', Page: ArchiveEdition },
+  { path: '/archive/2.0', Page: ArchiveEdition },
+  { path: '/sponsors', Page: Sponsors },
+  { path: '/apply', Page: Apply },
+  { path: '/about', Page: About },
 ] as const;
 
 // Vercel serves from the domain root. GitHub Pages uses the repository base path.
@@ -57,7 +58,7 @@ function SectionMetadata() {
   const section = sections.find(({ path }) => matchPath(path, pathname));
 
   useEffect(() => {
-    document.title = section?.title ?? 'Nakshatra Wisconsin';
+    document.title = pageTitles[section?.path ?? '/'];
     document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescriptions[section?.path ?? '/']);
   }, [section]);
 

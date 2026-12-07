@@ -33,7 +33,7 @@ export default function Teams() {
         <section aria-labelledby="teams-coming-soon-heading">
           <Row className="text-center mb-4">
             <Col>
-              <h2 id="teams-coming-soon-heading" style={{
+              <h1 id="teams-coming-soon-heading" style={{
                 fontFamily: 'var(--font-heading)',
                 color: '#fff',
                 fontSize: 'clamp(1.6rem, 4vw, 2.4rem)',
@@ -42,7 +42,7 @@ export default function Teams() {
                 marginBottom: '0.75rem',
               }}>
                 The dancers taking us on a magic carpet ride will be flying in soon!
-              </h2>
+              </h1>
             </Col>
           </Row>
         </section>
