@@ -143,7 +143,7 @@ const departments: {
     email: 'nakshatrauw.relations@gmail.com',
     members: [
       { name: 'Rohit Raghunathan', photo: rohitPhoto },
-      { name: 'Aditya Sunderesan', photo: adithyaPhoto },
+      { name: 'Adithya Sunderesan', photo: adithyaPhoto },
     ],
   },
   {
