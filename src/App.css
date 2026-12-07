@@ -592,7 +592,8 @@
 }
 
 .team-photo-frame {
-  flex: 0 0 clamp(240px, 32vw, 420px);
+  flex: 0 0 auto;
+  width: clamp(240px, 32vw, 420px);
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border: 1px solid var(--border-purple);

@@ -57,7 +57,7 @@ function SectionMetadata() {
   const section = sections.find(({ path }) => matchPath(path, pathname));
 
   useEffect(() => {
-    document.title = section?.title ?? 'Nakshatra';
+    document.title = section?.title ?? 'Nakshatra Wisconsin';
     document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescriptions[section?.path ?? '/']);
   }, [section]);
 
