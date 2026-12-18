@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nakshatra Teams Page Sample</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #fff; background: #0d0b1c; font: 1rem/1.55 Georgia, serif; }
+    main { width: min(72rem, 100% - 2rem); margin: 0 auto; padding: 3rem 0; }
+    header { text-align: center; margin-bottom: 2rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0; }
+    header p, article p { color: #fff; }
+    .teams { display: grid; gap: 2rem; }
+    article { padding: clamp(1rem, 4vw, 2rem); overflow-wrap: anywhere; }
+    h2 { margin: 0; font-size: 1.5rem; }
+    h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
+    article p { margin: 0; }
+    .podium-gold { color: #f3cb69; }
+    .podium-silver { color: #d3dae6; }
+    .podium-bronze { color: #e2a478; }
+    .team-photo {
+      display: grid;
+      place-items: center;
+      width: 50%;
+      aspect-ratio: 16 / 9;
+      margin: 1rem 0;
+      background: #201931;
+      color: #fff;
+    }
+    .team-photo img { width: 100%; height: 100%; object-fit: contain; }
+    .team-socials { display: flex; gap: 1rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+    .team-socials a { color: inherit; }
+    .team-socials svg { display: block; width: 1.6rem; height: 1.6rem; fill: currentColor; }
+    .team-info { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1rem; }
+    .team-logo {
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      width: min(100%, 10rem);
+      aspect-ratio: 1;
+      margin: 0;
+      color: #fff;
+      text-align: center;
+    }
+    .team-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .team-logo .blend-logo-background { mix-blend-mode: screen; }
+    @media (width > 36rem) {
+      .team-logo { transform: translateY(calc(.775rem - 50%)); }
+    }
+    @media (max-width: 36rem) {
+      main { width: calc(100% - 2rem); padding: 2rem 0; }
+      header { margin-bottom: 1.5rem; }
+      article { padding: 0; text-align: center; }
+      .team-photo { width: 100%; }
+      .team-info { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+      .team-logo { grid-row: 1; width: 5rem; }
+      .team-info h3 + ul:not(.team-socials) { padding: 0; margin: .25rem 0; list-style: none; }
+      .team-info h3 + ul:not(.team-socials) li + li { margin-top: .25rem; }
+      .team-socials { justify-content: center; gap: .5rem; }
+      .team-socials a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Nakshatra 3.0 Teams</h1>
+      <p>Learn more about our talented teams flying in to compete!</p>
+    </header>
+    <section class="teams" aria-label="Sample team lineup">
+      <article>
+        <h2>Natya at Berkeley</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of California, Berkeley</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>Insert text here.</p>
+            <h3>Nakshatra history</h3>
+            <p>Nakshatra 1.0 &middot; <span class="podium-gold">1st place</span></p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="Natya at Berkeley social profiles">
+              <li><a href="https://www.instagram.com/natya.berkeley/" target="_blank" rel="noopener noreferrer" aria-label="Natya at Berkeley on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@natyaberkeley6666/videos" target="_blank" rel="noopener noreferrer" aria-label="Natya at Berkeley on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img src="src/assets/PreviousTeams/optimized/natya_berk.webp" alt="Natya at Berkeley logo"></figure>
+        </div>
+      </article>
+      <article>
+        <h2>BU Dheem</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">Boston University</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="BU Dheem social profiles">
+              <li><a href="https://www.instagram.com/budheem/" target="_blank" rel="noopener noreferrer" aria-label="BU Dheem on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@dheembu" target="_blank" rel="noopener noreferrer" aria-label="BU Dheem on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@budheem" target="_blank" rel="noopener noreferrer" aria-label="BU Dheem on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img class="blend-logo-background" src="BU_Dheem.webp" alt="BU Dheem logo" loading="lazy"></figure>
+        </div>
+      </article>
+      <article>
+        <h2>Michigan Mayuri</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of Michigan</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="Michigan Mayuri social profiles">
+              <li><a href="https://www.instagram.com/michiganmayuri/" target="_blank" rel="noopener noreferrer" aria-label="Michigan Mayuri on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img class="blend-logo-background" src="Michigan_Mayuri.webp" alt="Michigan Mayuri logo" loading="lazy"></figure>
+        </div>
+      </article>
+      <article>
+        <h2>NCSU Thandav</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">North Carolina State University</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="NCSU Thandav social profiles">
+              <li><a href="https://www.instagram.com/ncsuthandav/" target="_blank" rel="noopener noreferrer" aria-label="NCSU Thandav on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@ncsuthandav" target="_blank" rel="noopener noreferrer" aria-label="NCSU Thandav on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img class="blend-logo-background" src="NCSU_Thandav.webp" alt="NCSU Thandav logo" loading="lazy"></figure>
+        </div>
+      </article>
+      <article>
+        <h2>RU Natya</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">Rutgers University&ndash;New Brunswick</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Nakshatra history</h3>
+            <p>Nakshatra 1.0 &middot; <span class="podium-bronze">3rd place</span></p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="RU Natya social profiles">
+              <li><a href="https://www.instagram.com/runatya/" target="_blank" rel="noopener noreferrer" aria-label="RU Natya on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@ru.natya" target="_blank" rel="noopener noreferrer" aria-label="RU Natya on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/user/rutgersnatya" target="_blank" rel="noopener noreferrer" aria-label="RU Natya on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img src="src/assets/PreviousTeams/optimized/rutgers_natya_white_transparent.webp" alt="RU Natya logo" loading="lazy"></figure>
+        </div>
+      </article>
+      <article>
+        <h2>UIUC Dheem</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of Illinois Urbana-Champaign</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="UIUC Dheem social profiles">
+              <li><a href="https://www.instagram.com/uiucdheem/" target="_blank" rel="noopener noreferrer" aria-label="UIUC Dheem on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://tiktok.com/@uiucdheem" target="_blank" rel="noopener noreferrer" aria-label="UIUC Dheem on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@uiucdheem1588" target="_blank" rel="noopener noreferrer" aria-label="UIUC Dheem on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img class="blend-logo-background" src="Dheem.webp" alt="UIUC Dheem logo" loading="lazy"></figure>
+        </div>
+      </article>
+      <article>
+        <h2>UMD Moksha</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of Maryland, College Park</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Nakshatra history</h3>
+            <p>Nakshatra 1.0</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="UMD Moksha social profiles">
+              <li><a href="https://www.instagram.com/umdmoksha/" target="_blank" rel="noopener noreferrer" aria-label="UMD Moksha on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@umdmoksha" target="_blank" rel="noopener noreferrer" aria-label="UMD Moksha on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@umdmoksha" target="_blank" rel="noopener noreferrer" aria-label="UMD Moksha on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img src="src/assets/PreviousTeams/optimized/moksha.webp" alt="UMD Moksha logo" loading="lazy"></figure>
+        </div>
+      </article>
+      <article>
+        <h2>UNC Ek Taal</h2>
+        <figure class="team-photo">Team photo placeholder</figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of North Carolina at Chapel Hill</p>
+            <h3>Theme: (Insert theme here)</h3>
+            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="UNC Ek Taal social profiles">
+              <li><a href="https://www.instagram.com/uncektaal/" target="_blank" rel="noopener noreferrer" aria-label="UNC Ek Taal on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@uncektaal" target="_blank" rel="noopener noreferrer" aria-label="UNC Ek Taal on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@uncektaal5682" target="_blank" rel="noopener noreferrer" aria-label="UNC Ek Taal on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+          <figure class="team-logo"><img class="blend-logo-background" src="UNC_Ek_Taal.webp" alt="UNC Ek Taal logo" loading="lazy"></figure>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
