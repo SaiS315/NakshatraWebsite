@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { pageDescriptions } from './src/pageDescriptions'
 import { pageTitles } from './src/pageTitles'
-import { competitionDateLabel, competitionTitle, competitionVenue } from './src/competitionDetails'
+import { competitionDate, competitionDirections, eventJson, competitionDateLabel, competitionTitle, competitionVenue } from './src/competitionDetails'
 
 function descriptionTag(description: string) {
   const content = description.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
@@ -31,7 +31,9 @@ function pageDescriptionHtml(): Plugin {
         const homeContent = [
           '<main class="container text-center py-5">',
           '  <h1>' + competitionTitle + '</h1>',
-          '  <p><time datetime="2027-02-27">' + competitionDateLabel + '</time><br />' + competitionVenue + '</p>',
+          '  <p><time datetime="' + competitionDate + '">' + competitionDateLabel + '</time><br />' + competitionVenue + '</p>',
+          '  <p>' + competitionDirections + '</p>',
+          '  <script type="application/ld+json">' + eventJson + '</script>',
           '</main>',
         ].join('\n')
         const appRoot = '<div id="root"></div>'

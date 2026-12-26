@@ -230,6 +230,9 @@ export default function About() {
             <p className="mb-0">
               Since the 2024-2025 season, we have been a partner competition with Origins Dance Championship, achieving bid status each time. As a bid competition, every team’s performance counts towards ELO points that can earn them a spot at the Origins Championship. 
             </p>
+            <p className="mb-0">
+              Nakshatra is free and open to all UW-Madison students and faculty, and welcomes anyone passionate about Indian culture and the performing arts. Please join us on February 27th, 2027 for Nakshatra 3.0!
+            </p>
           </Col>
           <Col lg={5} className="text-center mt-4 mt-lg-0">
             <img
@@ -264,13 +267,6 @@ export default function About() {
         </Row>
 
         <Row className="g-4 mt-1 text-center">
-          <Col xs={12} lg={8} className="mx-auto">
-            <section aria-labelledby="open-to-all-heading">
-              <h2 id="open-to-all-heading" className="section-title">Open to All</h2>
-              <p>Nakshatra is open to all UW-Madison students and faculty, while also being open to any community member that would like to join us. Every member of the community, irrespective of their age, gender, or cultural identity, is encouraged to join in this festive occasion of hard work and cultural heritage. Please join us on February 27th, 2027 for Nakshatra 3.0!</p>
-              <p className="mb-0"><strong><em>Cost of Admission: Free</em></strong></p>
-            </section>
-          </Col>
           <Col lg={6}>
             <section className="d-flex h-100 flex-column align-items-center" aria-labelledby="get-involved-heading">
               <h2 id="get-involved-heading" className="section-title">Get Involved</h2>

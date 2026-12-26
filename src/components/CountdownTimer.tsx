@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { competitionDateLabel, competitionVenue } from '../competitionDetails';
+import { competitionDate, competitionDateLabel, competitionVenue } from '../competitionDetails';
 
 const COMPETITION_DATE = new Date('2027-02-27T00:00:00');
 
@@ -49,7 +49,7 @@ export default function CountdownTimer() {
       </div>
 
       <p className="countdown-date">
-        <time dateTime="2027-02-27">{competitionDateLabel}</time>
+        <time dateTime={competitionDate}>{competitionDateLabel}</time>
         <br />
         {competitionVenue}
       </p>
