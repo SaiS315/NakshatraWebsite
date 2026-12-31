@@ -1,0 +1,1 @@
+var e=`/assets/archive-2025-UZb03hWr.jpg`,t=`/assets/archive-2026-cGgg2weu.jpg`,n={"1.0":{name:`Nakshatra 1.0`,image:e},"2.0":{name:`Nakshatra 2.0`,image:t}};export{n as t};

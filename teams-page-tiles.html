@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nakshatra 3.0 Teams | Team Gallery</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #fff; background: #080818; font: 1rem/1.55 Georgia, serif; }
+    .stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .stars span { position: absolute; border-radius: 50%; background: white; }
+    @media (prefers-reduced-motion: no-preference) {
+      .stars .twinkle { animation: twinkle var(--duration) ease-in-out infinite alternate; }
+    }
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(0.85); }
+      to { opacity: 0.95; transform: scale(1.1); }
+    }
+    main { width: min(72rem, 100% - 2rem); margin: 0 auto; padding: 3rem 0; }
+    header { text-align: center; margin-bottom: 2rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0; }
+    header p, article p { color: #fff; }
+    .teams { display: grid; gap: 2rem; }
+    article { text-align: center; padding: clamp(1rem, 4vw, 2rem); overflow-wrap: anywhere; }
+    h2 { margin: 0; font-size: 1.5rem; }
+    h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
+    article p { margin: 0; }
+    .podium-gold { color: #f3cb69; }
+    .podium-silver { color: #d3dae6; }
+    .podium-bronze { color: #e2a478; }
+    .team-photo {
+      display: grid;
+      place-items: center;
+      width: min(100%, 36rem);
+      aspect-ratio: 16 / 9;
+      margin: 1rem auto;
+      background: #201931;
+      color: #fff;
+    }
+    .team-photo img { width: 100%; height: 100%; object-fit: contain; }
+    .team-socials { display: flex; justify-content: center; gap: 1rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+    .team-socials a { color: inherit; }
+    .team-socials svg { display: block; width: 1.6rem; height: 1.6rem; fill: currentColor; }
+    .team-info { max-width: 65ch; margin-inline: auto; }
+    .team-info ul:not(.team-socials) { padding: 0; margin: .25rem 0; list-style: none; }
+    @media (max-width: 36rem) {
+      main { width: calc(100% - 2rem); padding: 2rem 0; }
+      header { margin-bottom: 1.5rem; }
+      article { padding: 0; }
+      .team-photo { width: 100%; }
+      .team-info h3 + ul:not(.team-socials) li + li { margin-top: .25rem; }
+      .team-socials { gap: .5rem; }
+      .team-socials a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(.75rem, 1.6vw, 1.5rem);
+    }
+    .tile {
+      position: relative;
+      aspect-ratio: 5 / 4;
+      background: radial-gradient(ellipse at center, #252340, #101025 85%);
+      border: 1px solid #ffffff24;
+      color: white;
+      text-decoration: none;
+      scroll-margin: 12rem;
+      transition: border-color .35s ease;
+    }
+    .tile img {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 74%;
+      height: 62%;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      transition: filter .35s ease, transform .35s ease;
+    }
+    .tile span {
+      position: absolute;
+      inset: auto 0 0;
+      background: linear-gradient(transparent, rgb(8 8 24 / 85%));
+      text-align: center;
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      padding: .65em 0 .5em;
+      line-height: 1.25;
+    }
+    @media (hover: hover) {
+      .tile:not(:hover, :focus-visible) img { filter: grayscale(1); }
+      .tile:hover img { transform: scale(1.05); }
+    }
+    .tile:hover { border-color: #f3cb69; }
+    a:focus-visible { outline: 2px solid #f3cb69; outline-offset: 4px; }
+    .back { display: block; width: fit-content; margin-right: auto; color: #f3cb69; margin-bottom: 1rem; }
+    article { scroll-margin-top: 2rem; }
+    article:not(:target), main:has(article:target) > :is(header, nav) { display: none; }
+    @media (max-width: 52rem) {
+      nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tile { aspect-ratio: 1; }
+      .tile span { font-size: clamp(.8rem, 3.6vw, 1.25rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tile, .tile img { transition: none; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <script>
+    const stars = document.querySelector('.stars');
+    for (let i = 0; i < 90; i++) {
+      const star = document.createElement('span');
+      const rand = Math.random();
+      const size = rand < 0.1 ? 2 + Math.random() : (rand < 0.4 ? 1.5 : 1) + Math.random() * 0.5;
+      star.style.width = star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.opacity = 0.25 + Math.random() * 0.55;
+      if (Math.random() < 0.35) {
+        star.className = 'twinkle';
+        star.style.setProperty('--duration', (2.5 + Math.random() * 3.5) + 's');
+      }
+      stars.append(star);
+    }
+  </script>
+  <main>
+    <header>
+      <h1>Nakshatra 3.0's Teams</h1>
+      <p>Learn more about our talented teams flying in to compete!</p>
+    </header>
+    <nav aria-label="Team gallery">
+      <a class="tile" id="tile-natya-at-berkeley" href="#natya-at-berkeley">
+        <img src="src/assets/PreviousTeams/optimized/natya_berk.webp" alt="">
+        <span>Natya at Berkeley</span>
+      </a>
+      <a class="tile" id="tile-bu-dheem" href="#bu-dheem">
+        <img src="src/assets/PreviousTeams/optimized/BU_Dheem.webp" alt="">
+        <span>BU Dheem</span>
+      </a>
+      <a class="tile" id="tile-michigan-mayuri" href="#michigan-mayuri">
+        <img src="src/assets/PreviousTeams/optimized/Michigan_Mayuri.webp" alt="">
+        <span>Michigan Mayuri</span>
+      </a>
+      <a class="tile" id="tile-ncsu-thandav" href="#ncsu-thandav">
+        <img src="src/assets/PreviousTeams/optimized/NCSU_Thandav.webp" alt="">
+        <span>NCSU Thandav</span>
+      </a>
+      <a class="tile" id="tile-ru-natya" href="#ru-natya">
+        <img src="src/assets/PreviousTeams/optimized/rutgers_natya_white_transparent.webp" alt="">
+        <span>RU Natya</span>
+      </a>
+      <a class="tile" id="tile-uiuc-dheem" href="#uiuc-dheem">
+        <img src="src/assets/PreviousTeams/optimized/Dheem.webp" alt="">
+        <span>UIUC Dheem</span>
+      </a>
+      <a class="tile" id="tile-umd-moksha" href="#umd-moksha">
+        <img src="src/assets/PreviousTeams/optimized/moksha.webp" alt="">
+        <span>UMD Moksha</span>
+      </a>
+      <a class="tile" id="tile-unc-ek-taal" href="#unc-ek-taal">
+        <img src="src/assets/PreviousTeams/optimized/UNC_Ek_Taal.webp" alt="">
+        <span>UNC Ek Taal</span>
+      </a>
+    </nav>
+    <section class="teams" aria-label="Team profiles">
+      <article id="natya-at-berkeley" tabindex="-1">
+        <a class="back" href="#tile-natya-at-berkeley">&larr; Back</a>
+        <h2>Natya at Berkeley</h2>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2">
+          <img src="src/assets/TeamPhotos/natya-berkeley-600.webp"
+               srcset="src/assets/TeamPhotos/natya-berkeley-600.webp 600w, src/assets/TeamPhotos/natya-berkeley-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="800" loading="lazy" decoding="async"
+               alt="Natya at Berkeley dancers holding hands in front of ornate double doors">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of California, Berkeley</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>Founded in March 2013, Natya is UC Berkeley's Bharatanatyam classical dance team. Natya at Berkeley aims to cultivate artistic talent and cultural awareness within the community by performing locally for cultural events and competing nationally in the collegiate Indian classical dance circuit. Natya’s dancers are a diverse group of UC Berkeley students who hail from all over the country, and proudly craft and choreograph original pieces for each performance.</p>
+            <h3>Nakshatra history</h3>
+            <p>Nakshatra 1.0 &middot; <span class="podium-gold">1st place</span></p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="Natya at Berkeley social profiles">
+              <li><a href="https://www.instagram.com/natya.berkeley/" target="_blank" rel="noopener noreferrer" aria-label="Natya at Berkeley on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@natyaberkeley6666/videos" target="_blank" rel="noopener noreferrer" aria-label="Natya at Berkeley on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="bu-dheem" tabindex="-1">
+        <a class="back" href="#tile-bu-dheem">&larr; Back</a>
+        <h2>BU Dheem</h2>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2">
+          <img src="src/assets/TeamPhotos/bu-dheem-600.webp"
+               srcset="src/assets/TeamPhotos/bu-dheem-600.webp 600w, src/assets/TeamPhotos/bu-dheem-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="800" loading="lazy" decoding="async"
+               alt="BU Dheem dancers wearing colorful traditional outfits beside a pond in autumn">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">Boston University</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam, Kuchipudi, and Kathak</p>
+            <h3>About the Team</h3>
+            <p>BU Dheem is Boston University’s premier Indian classical dance team. Established in 2004, Dheem aims to preserve their cultural heritage through a shared love for dance and connection. Dheem has brought together dancers trained in diverse classical traditions, including Bharatanatyam, Kuchipudi, and Kathak, creating a space where individuality and collective artistry coexist. Beyond the stage, Dheem fosters a community built on collaboration, cultural appreciation, and a shared passion for artistic expression, bringing together dancers from Boston University and surrounding colleges.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="BU Dheem social profiles">
+              <li><a href="https://www.instagram.com/budheem/" target="_blank" rel="noopener noreferrer" aria-label="BU Dheem on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@dheembu" target="_blank" rel="noopener noreferrer" aria-label="BU Dheem on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@budheem" target="_blank" rel="noopener noreferrer" aria-label="BU Dheem on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="michigan-mayuri" tabindex="-1">
+        <a class="back" href="#tile-michigan-mayuri">&larr; Back</a>
+        <h2>Michigan Mayuri</h2>
+        <figure class="team-photo" style="aspect-ratio: 1498 / 999">
+          <img src="src/assets/TeamPhotos/michigan-mayuri.jpg" width="1498" height="999" loading="lazy" alt="Michigan Mayuri dancers posing in colorful saris between white columns">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of Michigan</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam, Kuchipudi</p>
+            <h3>About the Team</h3>
+            <p>Founded in 2021, Michigan Mayuri is the University of Michigan’s premier competitive Indian classical dance team. Through intricate footwork, expressive movements, and powerful storytelling, their performances bring the beauty and depth of classical dance to life. Beyond the stage, Mayuri strives to celebrate cultural diversity on campus and share the richness of Indian classical traditions.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="Michigan Mayuri social profiles">
+              <li><a href="https://www.instagram.com/michiganmayuri/" target="_blank" rel="noopener noreferrer" aria-label="Michigan Mayuri on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="ncsu-thandav" tabindex="-1">
+        <a class="back" href="#tile-ncsu-thandav">&larr; Back</a>
+        <h2>NCSU Thandav</h2>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2">
+          <img src="src/assets/TeamPhotos/ncsu-thandav.jpeg" width="1086" height="724" loading="lazy" alt="NCSU Thandav team posing on the steps in black saris">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">North Carolina State University</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharathnatyam and Kuchipudi</p>
+            <h3>About the Team</h3>
+            <p>The purpose of Thandav at NC State is to encourage cultural awareness, social service, and sustainment of Indian Classical dance while also being nationally recognized and competitive. Thandav aims to bridge the gap between the ancient arts and the modern world through choreography, music, and passion. </p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="NCSU Thandav social profiles">
+              <li><a href="https://www.instagram.com/ncsuthandav/" target="_blank" rel="noopener noreferrer" aria-label="NCSU Thandav on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@ncsuthandav" target="_blank" rel="noopener noreferrer" aria-label="NCSU Thandav on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="ru-natya" tabindex="-1">
+        <a class="back" href="#tile-ru-natya">&larr; Back</a>
+        <h2>RU Natya</h2>
+        <figure class="team-photo" style="width: min(100%, calc(24rem * 510 / 786)); aspect-ratio: 510 / 786">
+          <img src="src/assets/TeamPhotos/ru-natya.png" width="510" height="786" loading="lazy" alt="RU Natya dancers in blue and cream saris posing on outdoor steps">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">Rutgers University&ndash;New Brunswick</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatnatyam & Kuchipudi</p>
+            <h3>About the Team</h3>
+            <p>RU Natya, established in 2008, is Rutgers University's first premier Indian classical competitive dance team. Natya has received great recognition and appreciation from its audiences and was even featured in the New York Times for its efforts to cherish Indian classical dance in a modernizing culture, and highlight salient social issues. With passion, tradition, and dedication, Natya hopes to continue preserving the integrity of the Indian classical arts. </p>
+            <h3>Nakshatra history</h3>
+            <p>Nakshatra 1.0 &middot; <span class="podium-bronze">3rd place</span></p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="RU Natya social profiles">
+              <li><a href="https://www.instagram.com/runatya/" target="_blank" rel="noopener noreferrer" aria-label="RU Natya on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@ru.natya" target="_blank" rel="noopener noreferrer" aria-label="RU Natya on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/user/rutgersnatya" target="_blank" rel="noopener noreferrer" aria-label="RU Natya on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="uiuc-dheem" tabindex="-1">
+        <a class="back" href="#tile-uiuc-dheem">&larr; Back</a>
+        <h2>UIUC Dheem</h2>
+        <figure class="team-photo" style="aspect-ratio: 4160 / 2768">
+          <img src="src/assets/TeamPhotos/uiuc-dheem.jpg" width="4160" height="2768" loading="lazy" alt="UIUC Dheem dancers in navy blue posing together on indoor steps">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of Illinois Urbana-Champaign</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Kuchipudi and Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>UIUC Dheem is the University of Illinois’ premier Indian classical dance team, operating as a competitive team for the past 2 years. Since its founding, Dheem has been growing primarily as a Bharatanatyam and Kuchipudi dance team that strives to develop our traditional heritage of Indian classical dance forms. We hope to continue to grow as a team and use the beauty of Indian classical dance to express our own contemporary lives and culture. (Our performance deals with potentially triggering content.)</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="UIUC Dheem social profiles">
+              <li><a href="https://www.instagram.com/uiucdheem/" target="_blank" rel="noopener noreferrer" aria-label="UIUC Dheem on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://tiktok.com/@uiucdheem" target="_blank" rel="noopener noreferrer" aria-label="UIUC Dheem on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@uiucdheem1588" target="_blank" rel="noopener noreferrer" aria-label="UIUC Dheem on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="umd-moksha" tabindex="-1">
+        <a class="back" href="#tile-umd-moksha">&larr; Back</a>
+        <h2>UMD Moksha</h2>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2; grid-template-rows: minmax(0, 1fr); overflow: hidden">
+          <img src="src/assets/TeamPhotos/umd-moksha-seated-600.webp"
+               srcset="src/assets/TeamPhotos/umd-moksha-seated-600.webp 600w, src/assets/TeamPhotos/umd-moksha-seated-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="1800" style="min-height: 0; object-fit: cover; object-position: center 51%;" loading="lazy" decoding="async"
+               alt="UMD Moksha dancers seated together on outdoor steps in blue and teal saris">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of Maryland, College Park</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>UMD Moksha is the University of Maryland’s Indian classical dance team, a group of dedicated dancers who blend Indian and contemporary music with Indian classical dance to choreograph original pieces on various themes and social justice issues. Drawing on the expertise and creativity of all our dancers, we aim to raise awareness of this unique art form through performances around the country. Our theme this year revolves around PTSD, which may be triggering to some.</p>
+            <h3>Nakshatra history</h3>
+            <p>Nakshatra 1.0</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="UMD Moksha social profiles">
+              <li><a href="https://www.instagram.com/umdmoksha/" target="_blank" rel="noopener noreferrer" aria-label="UMD Moksha on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@umdmoksha" target="_blank" rel="noopener noreferrer" aria-label="UMD Moksha on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@umdmoksha" target="_blank" rel="noopener noreferrer" aria-label="UMD Moksha on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article id="unc-ek-taal" tabindex="-1">
+        <a class="back" href="#tile-unc-ek-taal">&larr; Back</a>
+        <h2>UNC Ek Taal</h2>
+        <figure class="team-photo" style="aspect-ratio: 1200 / 909">
+          <img src="src/assets/TeamPhotos/unc-ek-taal-600.webp"
+               srcset="src/assets/TeamPhotos/unc-ek-taal-600.webp 600w, src/assets/TeamPhotos/unc-ek-taal-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="909" loading="lazy" decoding="async"
+               alt="UNC Ek Taal dancers in colorful saris on an indoor staircase">
+        </figure>
+        <div class="team-info">
+          <div>
+            <p class="college">University of North Carolina at Chapel Hill</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>Founded in 2015, Ek Taal is UNC's premier Indian classical dance team, which practices a variety of dance forms. We use the dynamic rhythms of music along with a rich vocabulary of hand, foot, and facial gestures to recreate modern and mythological stories. Through both fusion and traditional performances, Ek Taal aims to bridge cultural gaps by encouraging appreciation and diversity of the arts.</p>
+            <h3>Nakshatra history</h3>
+            <p>First Nakshatra appearance</p>
+            <h3>Socials</h3>
+            <ul class="team-socials" aria-label="UNC Ek Taal social profiles">
+              <li><a href="https://www.instagram.com/uncektaal/" target="_blank" rel="noopener noreferrer" aria-label="UNC Ek Taal on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
+              <li><a href="https://www.tiktok.com/@uncektaal" target="_blank" rel="noopener noreferrer" aria-label="UNC Ek Taal on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@uncektaal5682" target="_blank" rel="noopener noreferrer" aria-label="UNC Ek Taal on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

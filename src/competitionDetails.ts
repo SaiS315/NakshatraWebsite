@@ -1,5 +1,5 @@
 export const competitionTitle = 'Nakshatra | UW\u2013Madison Indian Classical Dance Competition';
-export const competitionDateLabel = 'February 27, 2027';
+export const competitionDateLabel = 'February 27th, 2027';
 export const competitionVenue = 'Shannon Hall';
 export const competitionDate = '2027-02-27';
 export const competitionDirections = 'Memorial Union, 800 Langdon St, Madison, WI 53706. Use the North Park Street entrance for Shannon Hall.';

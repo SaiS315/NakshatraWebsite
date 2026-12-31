@@ -6,7 +6,16 @@
   <title>Nakshatra Teams Page Sample</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; color: #fff; background: #0d0b1c; font: 1rem/1.55 Georgia, serif; }
+    body { margin: 0; color: #fff; background: #080818; font: 1rem/1.55 Georgia, serif; }
+    .stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .stars span { position: absolute; border-radius: 50%; background: white; }
+    @media (prefers-reduced-motion: no-preference) {
+      .stars .twinkle { animation: twinkle var(--duration) ease-in-out infinite alternate; }
+    }
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(0.85); }
+      to { opacity: 0.95; transform: scale(1.1); }
+    }
     main { width: min(72rem, 100% - 2rem); margin: 0 auto; padding: 3rem 0; }
     header { text-align: center; margin-bottom: 2rem; }
     h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0; }
@@ -29,6 +38,11 @@
       color: #fff;
     }
     .team-photo img { width: 100%; height: 100%; object-fit: contain; }
+    .team-photo.portrait {
+      /* Match the height of a half-width 3:2 team photo. */
+      width: calc(50% * 2 / 3 * 510 / 786);
+      aspect-ratio: 510 / 786;
+    }
     .team-socials { display: flex; gap: 1rem; list-style: none; padding: 0; margin: .5rem 0 0; }
     .team-socials a { color: inherit; }
     .team-socials svg { display: block; width: 1.6rem; height: 1.6rem; fill: currentColor; }
@@ -49,10 +63,20 @@
       .team-logo { transform: translateY(calc(.775rem - 50%)); }
     }
     @media (max-width: 36rem) {
-      main { width: calc(100% - 2rem); padding: 2rem 0; }
+      .stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .stars span { position: absolute; border-radius: 50%; background: white; }
+    @media (prefers-reduced-motion: no-preference) {
+      .stars .twinkle { animation: twinkle var(--duration) ease-in-out infinite alternate; }
+    }
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(0.85); }
+      to { opacity: 0.95; transform: scale(1.1); }
+    }
+    main { width: calc(100% - 2rem); padding: 2rem 0; }
       header { margin-bottom: 1.5rem; }
       article { padding: 0; text-align: center; }
       .team-photo { width: 100%; }
+      .team-photo.portrait { width: min(100%, 16rem); margin-inline: auto; }
       .team-info { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
       .team-logo { grid-row: 1; width: 5rem; }
       .team-info h3 + ul:not(.team-socials) { padding: 0; margin: .25rem 0; list-style: none; }
@@ -63,6 +87,24 @@
   </style>
 </head>
 <body>
+  <div class="stars" aria-hidden="true"></div>
+  <script>
+    const stars = document.querySelector('.stars');
+    for (let i = 0; i < 90; i++) {
+      const star = document.createElement('span');
+      const rand = Math.random();
+      const size = rand < 0.1 ? 2 + Math.random() : (rand < 0.4 ? 1.5 : 1) + Math.random() * 0.5;
+      star.style.width = star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.opacity = 0.25 + Math.random() * 0.55;
+      if (Math.random() < 0.35) {
+        star.className = 'twinkle';
+        star.style.setProperty('--duration', (2.5 + Math.random() * 3.5) + 's');
+      }
+      stars.append(star);
+    }
+  </script>
   <main>
     <header>
       <h1>Nakshatra 3.0 Teams</h1>
@@ -71,12 +113,20 @@
     <section class="teams" aria-label="Sample team lineup">
       <article>
         <h2>Natya at Berkeley</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2">
+          <img src="src/assets/TeamPhotos/natya-berkeley-600.webp"
+               srcset="src/assets/TeamPhotos/natya-berkeley-600.webp 600w, src/assets/TeamPhotos/natya-berkeley-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="800" loading="lazy" decoding="async"
+               alt="Natya at Berkeley dancers holding hands in front of ornate double doors">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">University of California, Berkeley</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>Insert text here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>Founded in March 2013, Natya is UC Berkeley's Bharatanatyam classical dance team. Natya at Berkeley aims to cultivate artistic talent and cultural awareness within the community by performing locally for cultural events and competing nationally in the collegiate Indian classical dance circuit. Natya’s dancers are a diverse group of UC Berkeley students who hail from all over the country, and proudly craft and choreograph original pieces for each performance.</p>
             <h3>Nakshatra history</h3>
             <p>Nakshatra 1.0 &middot; <span class="podium-gold">1st place</span></p>
             <h3>Socials</h3>
@@ -90,12 +140,20 @@
       </article>
       <article>
         <h2>BU Dheem</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2">
+          <img src="src/assets/TeamPhotos/bu-dheem-600.webp"
+               srcset="src/assets/TeamPhotos/bu-dheem-600.webp 600w, src/assets/TeamPhotos/bu-dheem-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="800" loading="lazy" decoding="async"
+               alt="BU Dheem dancers wearing colorful traditional outfits beside a pond in autumn">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">Boston University</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam, Kuchipudi, and Kathak</p>
+            <h3>About the Team</h3>
+            <p>BU Dheem is Boston University’s premier Indian classical dance team. Established in 2004, Dheem aims to preserve their cultural heritage through a shared love for dance and connection. Dheem has brought together dancers trained in diverse classical traditions, including Bharatanatyam, Kuchipudi, and Kathak, creating a space where individuality and collective artistry coexist. Beyond the stage, Dheem fosters a community built on collaboration, cultural appreciation, and a shared passion for artistic expression, bringing together dancers from Boston University and surrounding colleges.</p>
             <h3>Nakshatra history</h3>
             <p>First Nakshatra appearance</p>
             <h3>Socials</h3>
@@ -105,17 +163,21 @@
               <li><a href="https://www.youtube.com/@budheem" target="_blank" rel="noopener noreferrer" aria-label="BU Dheem on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
             </ul>
           </div>
-          <figure class="team-logo"><img class="blend-logo-background" src="BU_Dheem.webp" alt="BU Dheem logo" loading="lazy"></figure>
+          <figure class="team-logo"><img class="blend-logo-background" src="src/assets/PreviousTeams/optimized/BU_Dheem.webp" alt="BU Dheem logo" loading="lazy"></figure>
         </div>
       </article>
       <article>
         <h2>Michigan Mayuri</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo" style="aspect-ratio: 1498 / 999">
+          <img src="src/assets/TeamPhotos/michigan-mayuri.jpg" width="1498" height="999" loading="lazy" alt="Michigan Mayuri dancers posing in colorful saris between white columns">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">University of Michigan</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam, Kuchipudi</p>
+            <h3>About the Team</h3>
+            <p>Founded in 2021, Michigan Mayuri is the University of Michigan’s premier competitive Indian classical dance team. Through intricate footwork, expressive movements, and powerful storytelling, their performances bring the beauty and depth of classical dance to life. Beyond the stage, Mayuri strives to celebrate cultural diversity on campus and share the richness of Indian classical traditions.</p>
             <h3>Nakshatra history</h3>
             <p>First Nakshatra appearance</p>
             <h3>Socials</h3>
@@ -123,17 +185,21 @@
               <li><a href="https://www.instagram.com/michiganmayuri/" target="_blank" rel="noopener noreferrer" aria-label="Michigan Mayuri on Instagram"><svg viewBox="0 0 24 24" role="img" aria-label="Instagram"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1"/></svg></a></li>
             </ul>
           </div>
-          <figure class="team-logo"><img class="blend-logo-background" src="Michigan_Mayuri.webp" alt="Michigan Mayuri logo" loading="lazy"></figure>
+          <figure class="team-logo"><img class="blend-logo-background" src="src/assets/PreviousTeams/optimized/Michigan_Mayuri.webp" alt="Michigan Mayuri logo" loading="lazy"></figure>
         </div>
       </article>
       <article>
         <h2>NCSU Thandav</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2">
+          <img src="src/assets/TeamPhotos/ncsu-thandav.jpeg" width="1086" height="724" loading="lazy" alt="NCSU Thandav team posing on the steps in black saris">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">North Carolina State University</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharathnatyam and Kuchipudi</p>
+            <h3>About the Team</h3>
+            <p>The purpose of Thandav at NC State is to encourage cultural awareness, social service, and sustainment of Indian Classical dance while also being nationally recognized and competitive. Thandav aims to bridge the gap between the ancient arts and the modern world through choreography, music, and passion. </p>
             <h3>Nakshatra history</h3>
             <p>First Nakshatra appearance</p>
             <h3>Socials</h3>
@@ -142,17 +208,21 @@
               <li><a href="https://www.tiktok.com/@ncsuthandav" target="_blank" rel="noopener noreferrer" aria-label="NCSU Thandav on TikTok"><svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><title>TikTok</title><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 5.5h2a3 3 0 0 0 3 3v2a5 5 0 0 1-3-1v5.5a4 4 0 1 1-4-4v2a2 2 0 1 0 2 2V5.5z"/></svg></a></li>
             </ul>
           </div>
-          <figure class="team-logo"><img class="blend-logo-background" src="NCSU_Thandav.webp" alt="NCSU Thandav logo" loading="lazy"></figure>
+          <figure class="team-logo"><img class="blend-logo-background" src="src/assets/PreviousTeams/optimized/NCSU_Thandav.webp" alt="NCSU Thandav logo" loading="lazy"></figure>
         </div>
       </article>
       <article>
         <h2>RU Natya</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo portrait">
+          <img src="src/assets/TeamPhotos/ru-natya.png" width="510" height="786" loading="lazy" alt="RU Natya dancers in blue and cream saris posing on outdoor steps">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">Rutgers University&ndash;New Brunswick</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatnatyam & Kuchipudi</p>
+            <h3>About the Team</h3>
+            <p>RU Natya, established in 2008, is Rutgers University's first premier Indian classical competitive dance team. Natya has received great recognition and appreciation from its audiences and was even featured in the New York Times for its efforts to cherish Indian classical dance in a modernizing culture, and highlight salient social issues. With passion, tradition, and dedication, Natya hopes to continue preserving the integrity of the Indian classical arts. </p>
             <h3>Nakshatra history</h3>
             <p>Nakshatra 1.0 &middot; <span class="podium-bronze">3rd place</span></p>
             <h3>Socials</h3>
@@ -167,12 +237,16 @@
       </article>
       <article>
         <h2>UIUC Dheem</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo" style="aspect-ratio: 4160 / 2768">
+          <img src="src/assets/TeamPhotos/uiuc-dheem.jpg" width="4160" height="2768" loading="lazy" alt="UIUC Dheem dancers in navy blue posing together on indoor steps">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">University of Illinois Urbana-Champaign</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Kuchipudi and Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>UIUC Dheem is the University of Illinois’ premier Indian classical dance team, operating as a competitive team for the past 2 years. Since its founding, Dheem has been growing primarily as a Bharatanatyam and Kuchipudi dance team that strives to develop our traditional heritage of Indian classical dance forms. We hope to continue to grow as a team and use the beauty of Indian classical dance to express our own contemporary lives and culture. (Our performance deals with potentially triggering content.)</p>
             <h3>Nakshatra history</h3>
             <p>First Nakshatra appearance</p>
             <h3>Socials</h3>
@@ -182,17 +256,25 @@
               <li><a href="https://www.youtube.com/@uiucdheem1588" target="_blank" rel="noopener noreferrer" aria-label="UIUC Dheem on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
             </ul>
           </div>
-          <figure class="team-logo"><img class="blend-logo-background" src="Dheem.webp" alt="UIUC Dheem logo" loading="lazy"></figure>
+          <figure class="team-logo"><img class="blend-logo-background" src="src/assets/PreviousTeams/optimized/Dheem.webp" alt="UIUC Dheem logo" loading="lazy"></figure>
         </div>
       </article>
       <article>
         <h2>UMD Moksha</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo" style="aspect-ratio: 3 / 2; grid-template-rows: minmax(0, 1fr); overflow: hidden">
+          <img src="src/assets/TeamPhotos/umd-moksha-seated-600.webp"
+               srcset="src/assets/TeamPhotos/umd-moksha-seated-600.webp 600w, src/assets/TeamPhotos/umd-moksha-seated-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="1800" style="min-height: 0; object-fit: cover; object-position: center 51%;" loading="lazy" decoding="async"
+               alt="UMD Moksha dancers seated together on outdoor steps in blue and teal saris">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">University of Maryland, College Park</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>UMD Moksha is the University of Maryland’s Indian classical dance team, a group of dedicated dancers who blend Indian and contemporary music with Indian classical dance to choreograph original pieces on various themes and social justice issues. Drawing on the expertise and creativity of all our dancers, we aim to raise awareness of this unique art form through performances around the country. Our theme this year revolves around PTSD, which may be triggering to some.</p>
             <h3>Nakshatra history</h3>
             <p>Nakshatra 1.0</p>
             <h3>Socials</h3>
@@ -207,12 +289,20 @@
       </article>
       <article>
         <h2>UNC Ek Taal</h2>
-        <figure class="team-photo">Team photo placeholder</figure>
+        <figure class="team-photo" style="aspect-ratio: 1200 / 909">
+          <img src="src/assets/TeamPhotos/unc-ek-taal-600.webp"
+               srcset="src/assets/TeamPhotos/unc-ek-taal-600.webp 600w, src/assets/TeamPhotos/unc-ek-taal-1200.webp 1200w"
+               sizes="(max-width: 36rem) 100vw, (max-width: 72rem) 50vw, 34rem"
+               width="1200" height="909" loading="lazy" decoding="async"
+               alt="UNC Ek Taal dancers in colorful saris on an indoor staircase">
+        </figure>
         <div class="team-info">
           <div>
             <p class="college">University of North Carolina at Chapel Hill</p>
-            <h3>Theme: (Insert theme here)</h3>
-            <p>A short description of the story, characters, or ideas that inspired this performance will appear here.</p>
+            <h3>Style(s) of Dance</h3>
+            <p>Bharatanatyam</p>
+            <h3>About the Team</h3>
+            <p>Founded in 2015, Ek Taal is UNC's premier Indian classical dance team, which practices a variety of dance forms. We use the dynamic rhythms of music along with a rich vocabulary of hand, foot, and facial gestures to recreate modern and mythological stories. Through both fusion and traditional performances, Ek Taal aims to bridge cultural gaps by encouraging appreciation and diversity of the arts.</p>
             <h3>Nakshatra history</h3>
             <p>First Nakshatra appearance</p>
             <h3>Socials</h3>
@@ -222,7 +312,7 @@
               <li><a href="https://www.youtube.com/@uncektaal5682" target="_blank" rel="noopener noreferrer" aria-label="UNC Ek Taal on YouTube"><svg viewBox="0 0 24 24" role="img" aria-label="YouTube"><title>YouTube</title><path fill-rule="evenodd" d="M6 4.5h12a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5ZM10 8.5v7l6-3.5-6-3.5Z"/></svg></a></li>
             </ul>
           </div>
-          <figure class="team-logo"><img class="blend-logo-background" src="UNC_Ek_Taal.webp" alt="UNC Ek Taal logo" loading="lazy"></figure>
+          <figure class="team-logo"><img class="blend-logo-background" src="src/assets/PreviousTeams/optimized/UNC_Ek_Taal.webp" alt="UNC Ek Taal logo" loading="lazy"></figure>
         </div>
       </article>
     </section>

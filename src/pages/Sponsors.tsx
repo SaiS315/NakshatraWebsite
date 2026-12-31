@@ -137,7 +137,7 @@ export default function Sponsors() {
                   </Col>
                   <Col xs={12}>
 
-                    <button className="btn-ghost sponsor-submit" type="submit" disabled={isSubmitting}>
+                    <button className="btn-ghost btn-ghost-flat sponsor-submit" type="submit" disabled={isSubmitting}>
                       {isSubmitting ? 'Sending…' : 'Submit'}
                     </button>
                     {status && (

@@ -572,62 +572,6 @@
   margin: 0 auto 1rem;
 }
 
-.team-photo-marquee {
-  width: 100%;
-  overflow: hidden;
-  margin: 2rem 0 3rem;
-}
-
-.team-photo-track {
-  display: flex;
-  width: max-content;
-  animation: team-photo-loop 112s linear infinite;
-}
-
-.team-photo-group {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 1rem;
-  padding-right: 1rem;
-}
-
-.team-photo-frame {
-  flex: 0 0 auto;
-  width: clamp(240px, 32vw, 420px);
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border: 1px solid var(--border-purple);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.team-photo-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@keyframes team-photo-loop {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .team-photo-marquee {
-    overflow-x: auto;
-  }
-
-  .team-photo-track {
-    width: auto;
-    animation: none;
-  }
-
-  .team-photo-group[aria-hidden='true'] {
-    display: none;
-  }
-}
-
 /* ── Competition page ──────────────────────────────── */
 .competition-page {
   padding-bottom: 100px;
@@ -1072,11 +1016,11 @@
   box-shadow: none !important;
 }
 
-.sponsor-form-card .sponsor-submit {
+.btn-ghost.btn-ghost-flat {
   transition: border-color 0.2s, color 0.2s;
 }
 
-.sponsor-form-card .sponsor-submit:hover {
+.btn-ghost.btn-ghost-flat:hover {
   box-shadow: none;
 }
 

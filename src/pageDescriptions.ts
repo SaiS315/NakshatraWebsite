@@ -6,7 +6,7 @@ export const pageDescriptions = {
   '/archive/1.0': 'Explore the photo gallery, placings, and recording from Nakshatra 1.0, UW–Madison’s 2025 collegiate Indian classical dance competition.',
   '/archive/2.0': 'Explore the photo gallery, placings, and recording from Nakshatra 2.0, UW–Madison’s 2026 collegiate Indian classical dance competition.',
   '/competition': 'Explore Nakshatra’s Indian classical dance competition, how teams qualify for Origins, previous competitors, and videos of past winners.',
-  '/teams': 'See photos of collegiate Indian classical dance teams at Nakshatra and check back for the upcoming competition lineup.',
+  '/teams': 'Meet the eight teams competing at Nakshatra 3.0 and explore their dance styles and team photos.',
   '/sponsors': 'Support collegiate Indian classical dance at UW–Madison. Explore sponsorship and partnership options, see past partners, or send an inquiry.',
   '/apply': 'Get involved with Nakshatra at UW–Madison. Explore executive board, liaison, and event manager roles, interest forms, and the competition timeline.',
   '/about': 'Meet the Nakshatra 3.0 executive board and learn about our mission, campus affiliations, and contacts behind UW–Madison’s Indian classical dance competition.',

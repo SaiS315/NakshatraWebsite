@@ -4,13 +4,13 @@ import Col from 'react-bootstrap/Col';
 import SectionDivider from '../components/SectionDivider';
 
 const timeline = [
-  { date: 'April 23rd, 11:59 PM CST', event: 'Executive Board Applications Close' },
+  { date: 'Mid-April', event: 'Executive Board Applications Close' },
   { date: 'Late April', event: 'Executive Board Interviews' },
   { date: 'Early May', event: 'Executive Board Finalized' },
   { date: 'Early September', event: 'Liaison & Event Manager Recruitment Opens' },
   { date: 'Mid-Late September', event: 'Liaison & Event Manager Interviews' },
   { date: 'Early October', event: 'Full Team Finalized' },
-  { date: 'November – March', event: 'Active Planning & Coordination' },
+  { date: 'November – February', event: 'Active Planning & Coordination' },
   { date: 'February 27th, 2027', event: 'Competition Day' },
 ];
 

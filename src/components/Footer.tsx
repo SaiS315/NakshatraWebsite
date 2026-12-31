@@ -65,12 +65,14 @@ export default function Footer() {
               Affiliations & Accreditations
             </p>
             <div style={{ height: '1px', background: 'var(--border-gold)', marginBottom: '0.6rem', margin: '0 auto 0.6rem' }} />
-            {['Multicultural Student Center (MSC)', 'International Student Services (ISS)', 'SOLI Accredited RSO'].map(item => (
-              <p key={item} style={{ color: 'var(--text-secondary)', margin: '0 0 0.4rem', fontSize: '0.88rem' }}>
-                <span aria-hidden="true" style={{ color: 'var(--gold)', marginRight: '0.4rem', fontSize: '0.6rem' }}>✦</span>
-                {item}
-              </p>
-            ))}
+            <ul className="list-unstyled d-inline-block text-start mb-0">
+              {['Multicultural Student Center (MSC)', 'International Student Services (ISS)', 'SOLI Accredited RSO'].map(item => (
+                <li key={item} className="d-flex align-items-baseline" style={{ marginBottom: '0.4rem', fontSize: '0.88rem' }}>
+                  <span aria-hidden="true" style={{ color: 'var(--gold)', marginRight: '0.4rem', fontSize: '0.6rem' }}>✦</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </Col>
 
           <Col md={4} className="text-center text-md-end">
