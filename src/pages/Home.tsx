@@ -40,7 +40,6 @@ export default function Home() {
 
       <section className="home-lineup-section">
         <Container>
-          <CountdownTimer />
           <video
             src={lineupVideo}
             aria-label="Nakshatra 3.0 team lineup"
@@ -54,6 +53,7 @@ export default function Home() {
             height={1080}
             style={{ display: 'block', width: '100%', maxWidth: '900px', height: 'auto', margin: '0 auto', border: '1px solid var(--border-gold)' }}
           />
+          <CountdownTimer />
         </Container>
       </section>
     </>
