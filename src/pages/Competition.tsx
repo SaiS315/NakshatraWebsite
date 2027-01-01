@@ -1,20 +1,29 @@
-import eventVideo from '../assets/STD_D1.mp4';
 import { competitionDirections } from '../competitionDetails';
 import Container from 'react-bootstrap/Container';
+import { Link } from 'react-router-dom';
 import originsLogo from '../assets/Origins_Logo.webp';
+import lineupVideo from '../assets/lineup_video.mp4';
 import { previousTeams, nakshatra2026Winners } from '../competitionHistory';
 
 export default function Competition() {
   return (
     <div className="page-wrapper competition-page">
       <Container>
-        <section className="competition-section">
-          <h2 className="section-title text-center mb-4" style={{ fontSize: 'clamp(1.6rem, 6.5vw, 4rem)' }}>
-            Save the Date!
+        <header className="competition-header">
+          <h1 className="competition-title">The Competitors</h1>
+          <p className="competition-intro">
+            We select eight of the best collegiate Indian classical dance teams
+            to come to Madison and compete. 
+          </p>
+        </header>
+
+        <div className="competition-section text-center">
+          <h2 className="competition-section-title">
+            Lineup Reveal!
           </h2>
           <video
-            src={eventVideo}
-            aria-label="Nakshatra 3.0 save the date"
+            src={lineupVideo}
+            aria-label="Nakshatra 3.0 team lineup"
             controls
             controlsList="nodownload noremoteplayback noplaybackrate"
             disablePictureInPicture
@@ -23,20 +32,15 @@ export default function Competition() {
             preload="metadata"
             width={1920}
             height={1080}
-            style={{ display: 'block', width: '100%', maxWidth: '900px', height: 'auto', margin: '0 auto', border: '1px solid var(--border-gold)' }}
+            style={{ display: 'block', width: '100%', height: 'auto', border: '1px solid var(--border-gold)' }}
           />
-        </section>
-
-        <header className="competition-header">
-          <h1 className="competition-title">The Competitors</h1>
-          <p className="competition-intro">
-            We select eight of the best collegiate Indian classical dance teams
-            to come to Madison and compete.
-          </p>
-        </header>
+          <Link to="/teams" className="btn-ghost btn-ghost-flat d-inline-block text-decoration-none text-capitalize mt-4">
+            Learn More About Our Teams
+          </Link>
+        </div>
 
         <div className="competition-section text-center">
-          <h2 className="competition-section-title">Where is it?: Shannon Hall</h2>
+          <h2 className="competition-section-title">Location: Shannon Hall</h2>
           <iframe
             title="Shannon Hall at Memorial Union, Madison, Wisconsin"
             src="https://www.google.com/maps?q=Shannon%20Hall%2C%20Wisconsin%20Union%20Theater&z=18&output=embed"
