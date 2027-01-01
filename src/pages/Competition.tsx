@@ -2,7 +2,7 @@ import { competitionDirections } from '../competitionDetails';
 import Container from 'react-bootstrap/Container';
 import { Link } from 'react-router-dom';
 import originsLogo from '../assets/Origins_Logo.webp';
-import lineupVideo from '../assets/lineup_video.mp4';
+import eventVideo from '../assets/STD_D1.mp4';
 import { previousTeams, nakshatra2026Winners } from '../competitionHistory';
 
 export default function Competition() {
@@ -19,11 +19,11 @@ export default function Competition() {
 
         <div className="competition-section text-center">
           <h2 className="competition-section-title">
-            Lineup Reveal!
+            Save the Date!
           </h2>
           <video
-            src={lineupVideo}
-            aria-label="Nakshatra 3.0 team lineup"
+            src={eventVideo}
+            aria-label="Nakshatra 3.0 save the date"
             controls
             controlsList="nodownload noremoteplayback noplaybackrate"
             disablePictureInPicture
