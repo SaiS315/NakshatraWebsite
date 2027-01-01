@@ -12,6 +12,24 @@ export const eventJson = JSON.stringify({
   name: 'Nakshatra 3.0',
   description: competitionDescription,
   startDate: competitionDate,
+  endDate: competitionDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  image: 'https://www.nakshatrauw.com/nakshatra-social-preview.png',
+  organizer: {
+    '@type': 'Organization',
+    name: 'Nakshatra',
+    url: 'https://www.nakshatrauw.com/',
+  },
+  performer: [
+    'Natya at Berkeley', 'BU Dheem', 'Michigan Mayuri', 'NCSU Thandav',
+    'RU Natya', 'UIUC Dheem', 'UMD Moksha', 'UNC Ek Taal',
+  ].map(name => ({ '@type': 'PerformingGroup', name })),
+  offers: {
+    '@type': 'Offer',
+    price: 0,
+    priceCurrency: 'USD',
+  },
   isAccessibleForFree: true,
   url: 'https://www.nakshatrauw.com/',
   location: {
